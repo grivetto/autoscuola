@@ -1,4 +1,185 @@
 // ============================================
+// MULTILINGUAL SUPPORT (IT, EN, ES, TH)
+// ============================================
+
+const AUTOSCUOLA_LANG_META = {
+  it: {
+    code: 'IT',
+    flag: 'https://flagcdn.com/w40/it.png',
+    alt: 'Italiano',
+    title: 'Switch to English',
+    next: 'en'
+  },
+  en: {
+    code: 'EN',
+    flag: 'https://flagcdn.com/w40/gb.png',
+    alt: 'English',
+    title: 'Cambiar a Español',
+    next: 'es'
+  },
+  es: {
+    code: 'ES',
+    flag: 'https://flagcdn.com/w40/es.png',
+    alt: 'Español',
+    title: 'เปลี่ยนเป็นภาษาไทย',
+    next: 'th'
+  },
+  th: {
+    code: 'TH',
+    flag: 'https://flagcdn.com/w40/th.png',
+    alt: 'ภาษาไทย',
+    title: 'Passa a Italiano',
+    next: 'it'
+  }
+};
+
+const AUTOSCUOLA_TRANSLATIONS = {
+  it: {
+    nav_courses: "Corsi",
+    nav_why: "Perché Noi",
+    nav_instructors: "Istruttori",
+    nav_reviews: "Recensioni",
+    nav_pricing: "Prezzi",
+    nav_book: "Prenota Lezione Gratuita",
+    hero_badge: "🏆 30 Anni di Esperienza - Autoscuola Guido Benissimo",
+    hero_title: "Impara a Guidare con Sicurezza",
+    hero_sub: "Istruzione professionale alla guida con istruttori esperti e pazienti. Ottieni la patente più velocemente con i nostri metodi di insegnamento comprovati e veicoli moderni.",
+    hero_cta1: "Prenota Lezione di Prova Gratuita",
+    hero_cta2: "Scopri i Nostri Corsi",
+    stat_exp: "Anni di Esperienza",
+    stat_students: "Studenti Formati",
+    stat_pass: "Promossi al Primo Tentativo",
+    courses_title: "I Nostri Corsi di Guida",
+    courses_sub: "Scegli il corso perfetto per le tue esigenze. Tutti i corsi includono formazione teorica e pratica.",
+    why_title: "Perché Scegliere la Nostra Autoscuola",
+    instructors_title: "I Nostri Istruttori Esperti",
+    reviews_title: "Cosa Dicono i Nostri Studenti",
+    pricing_title: "Prezzi Trasparenti",
+    contact_title: "Inizia il Tuo Viaggio Oggi"
+  },
+  en: {
+    nav_courses: "Courses",
+    nav_why: "Why Us",
+    nav_instructors: "Instructors",
+    nav_reviews: "Reviews",
+    nav_pricing: "Pricing",
+    nav_book: "Book Free Trial",
+    hero_badge: "🏆 30 Years of Experience - Guido Benissimo Driving School",
+    hero_title: "Learn to Drive with Confidence",
+    hero_sub: "Professional driving education with patient, certified instructors. Get your driving license faster with modern cars and proven methods.",
+    hero_cta1: "Book Free Trial Lesson",
+    hero_cta2: "Explore Our Courses",
+    stat_exp: "Years of Experience",
+    stat_students: "Trained Students",
+    stat_pass: "First-Time Pass Rate",
+    courses_title: "Our Driving Courses",
+    courses_sub: "Choose the perfect course for your needs. All courses include theoretical and practical training.",
+    why_title: "Why Choose Our Driving School",
+    instructors_title: "Our Expert Instructors",
+    reviews_title: "What Our Students Say",
+    pricing_title: "Transparent Pricing",
+    contact_title: "Start Your Journey Today"
+  },
+  es: {
+    nav_courses: "Cursos",
+    nav_why: "Por Qué Nosotros",
+    nav_instructors: "Profesores",
+    nav_reviews: "Reseñas",
+    nav_pricing: "Precios",
+    nav_book: "Reservar Clase Gratis",
+    hero_badge: "🏆 30 Años de Experiencia - Autoescuela Guido Benissimo",
+    hero_title: "Aprende a Conducir con Seguridad",
+    hero_sub: "Formación profesional al volante con profesores pacientes y certificados. Consigue tu carné más rápido con vehículos modernos y métodos de éxito garantizado.",
+    hero_cta1: "Reservar Clase de Prueba Gratuita",
+    hero_cta2: "Descubrir Nuestros Cursos",
+    stat_exp: "Años de Experiencia",
+    stat_students: "Alumnos Formados",
+    stat_pass: "Aprobados a la Primera",
+    courses_title: "Nuestros Cursos de Conducción",
+    courses_sub: "Elige el curso ideal según tus necesidades. Todos incluyen formación teórica y práctica intensiva.",
+    why_title: "Por Qué Elegir Nuestra Autoescuela",
+    instructors_title: "Nuestros Profesores Expertos",
+    reviews_title: "Lo Que Dicen Nuestros Alumnos",
+    pricing_title: "Precios Claros y Transparentes",
+    contact_title: "Comienza Tu Aventura Hoy"
+  },
+  th: {
+    nav_courses: "หลักสูตร",
+    nav_why: "ทำไมต้องเรา",
+    nav_instructors: "ครูฝึก",
+    nav_reviews: "รีวิว",
+    nav_pricing: "ราคา",
+    nav_book: "จองทดลองเรียนฟรี",
+    hero_badge: "🏆 ประสบการณ์กว่า 30 ปี - โรงเรียนสอนขับรถ Guido Benissimo",
+    hero_title: "เรียนขับรถอย่างมั่นใจและปลอดภัย",
+    hero_sub: "การสอนขับรถระดับมืออาชีพโดยครูฝึกที่ใจเย็นและได้รับใบรับรอง สอบผ่านใบขับขี่ได้รวดเร็วยิ่งขึ้นด้วยยานพาหนะทันสมัยและหลักสูตรที่พิสูจน์แล้ว",
+    hero_cta1: "จองบทเรียนทดลองฟรี",
+    hero_cta2: "สำรวจหลักสูตรของเรา",
+    stat_exp: "ปีแห่งประสบการณ์",
+    stat_students: "นักเรียนที่ผ่านการอบรม",
+    stat_pass: "สอบผ่านตั้งแต่ครั้งแรก",
+    courses_title: "หลักสูตรการสอนขับรถของเรา",
+    courses_sub: "เลือกหลักสูตรที่ตรงกับความต้องการของคุณ ทุกหลักสูตรครอบคลุมทั้งภาคทฤษฎีและการปฏิบัติ",
+    why_title: "ทำไมถึงควรเลือกโรงเรียนของเรา",
+    instructors_title: "ครูฝึกผู้เชี่ยวชาญของเรา",
+    reviews_title: "เสียงตอบรับจากนักเรียนของเรา",
+    pricing_title: "ราคาชัดเจน โปร่งใส",
+    contact_title: "เริ่มต้นการเดินทางของคุณวันนี้"
+  }
+};
+
+function getCurrentAutoscuolaLanguage() {
+  try {
+    const saved = localStorage.getItem('autoscuola_lang');
+    if (saved && AUTOSCUOLA_LANG_META[saved]) return saved;
+  } catch(e) {}
+  return 'it';
+}
+
+function applyAutoscuolaLanguage(lang) {
+  if (!AUTOSCUOLA_LANG_META[lang]) lang = 'it';
+  try {
+    localStorage.setItem('autoscuola_lang', lang);
+  } catch(e) {}
+  document.documentElement.lang = lang;
+
+  const meta = AUTOSCUOLA_LANG_META[lang];
+  const flagEl = document.getElementById('langFlag');
+  const codeEl = document.getElementById('langCode');
+  const btnEl = document.getElementById('langToggleBtn');
+
+  if (flagEl) flagEl.src = meta.flag;
+  if (codeEl) codeEl.textContent = meta.code;
+  if (btnEl) btnEl.title = meta.title;
+
+  const dict = AUTOSCUOLA_TRANSLATIONS[lang] || AUTOSCUOLA_TRANSLATIONS.it;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) {
+      el.textContent = dict[key];
+    }
+  });
+}
+
+function cycleAutoscuolaLanguage() {
+  const current = getCurrentAutoscuolaLanguage();
+  const next = AUTOSCUOLA_LANG_META[current].next;
+  applyAutoscuolaLanguage(next);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  applyAutoscuolaLanguage(getCurrentAutoscuolaLanguage());
+  const btn = document.getElementById('langToggleBtn');
+  if (btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      cycleAutoscuolaLanguage();
+    });
+  }
+});
+
+
+// ============================================
 // DRIVING SCHOOL - INTERACTIVE FEATURES
 // ============================================
 

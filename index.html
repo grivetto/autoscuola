@@ -22,13 +22,19 @@
         <span></span>
         <span></span>
       </button>
+      <div class="lang-switch-wrapper" style="display:flex; align-items:center; margin-right:1rem; margin-left:auto;">
+        <button type="button" id="langToggleBtn" class="lang-toggle-btn" title="Switch language" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:6px 12px; cursor:pointer; display:flex; align-items:center; gap:8px; font-weight:700; font-size:12px; box-shadow:0 1px 3px rgba(0,0,0,0.1); color:#1e293b; transition:all 0.2s ease;">
+          <img id="langFlag" src="https://flagcdn.com/w40/it.png" alt="Italiano" style="width:20px; height:auto; border-radius:2px;">
+          <span id="langCode">IT</span>
+        </button>
+      </div>
       <ul class="navbar-menu">
-        <li><a href="#courses" class="navbar-link">Corsi</a></li>
-        <li><a href="#why-us" class="navbar-link">Perché Noi</a></li>
-        <li><a href="#instructors" class="navbar-link">Istruttori</a></li>
-        <li><a href="#testimonials" class="navbar-link">Recensioni</a></li>
-        <li><a href="#pricing" class="navbar-link">Prezzi</a></li>
-        <li><a href="#contact" class="btn btn-primary">Prenota Lezione Gratuita</a></li>
+        <li><a href="#courses" class="navbar-link" data-i18n="nav_courses">Corsi</a></li>
+        <li><a href="#why-us" class="navbar-link" data-i18n="nav_why">Perché Noi</a></li>
+        <li><a href="#instructors" class="navbar-link" data-i18n="nav_instructors">Istruttori</a></li>
+        <li><a href="#testimonials" class="navbar-link" data-i18n="nav_reviews">Recensioni</a></li>
+        <li><a href="#pricing" class="navbar-link" data-i18n="nav_pricing">Prezzi</a></li>
+        <li><a href="#contact" class="btn btn-primary" data-i18n="nav_book">Prenota Lezione Gratuita</a></li>
       </ul>
     </div>
   </nav>
@@ -37,26 +43,26 @@
   <section class="hero">
     <div class="container">
       <div class="hero-content">
-        <span class="hero-badge">🏆 30 Anni di Esperienza - Autoscuola Guido Benissimo</span>
-        <h1 class="hero-title">Impara a Guidare con Sicurezza</h1>
+        <span class="hero-badge" data-i18n="hero_badge">🏆 30 Anni di Esperienza - Autoscuola Guido Benissimo</span>
+        <h1 class="hero-title" data-i18n="hero_title">Impara a Guidare con Sicurezza</h1>
         <p class="hero-subtitle">Istruzione professionale alla guida con istruttori esperti e pazienti. Ottieni la
           patente più velocemente con i nostri metodi di insegnamento comprovati e veicoli moderni.</p>
         <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary btn-large">Prenota Lezione di Prova Gratuita</a>
-          <a href="#courses" class="btn btn-secondary btn-large">Scopri i Nostri Corsi</a>
+          <a href="#contact" class="btn btn-primary btn-large" data-i18n="hero_cta1">Prenota Lezione di Prova Gratuita</a>
+          <a href="#courses" class="btn btn-secondary btn-large" data-i18n="hero_cta2">Scopri i Nostri Corsi</a>
         </div>
         <div class="hero-stats">
           <div class="hero-stat">
             <span class="hero-stat-number">30</span>
-            <span class="hero-stat-label">Anni di Esperienza</span>
+            <span class="hero-stat-label" data-i18n="stat_exp">Anni di Esperienza</span>
           </div>
           <div class="hero-stat">
             <span class="hero-stat-number">5.000+</span>
-            <span class="hero-stat-label">Studenti Formati</span>
+            <span class="hero-stat-label" data-i18n="stat_students">Studenti Formati</span>
           </div>
           <div class="hero-stat">
             <span class="hero-stat-number">95%</span>
-            <span class="hero-stat-label">Promossi al Primo Tentativo</span>
+            <span class="hero-stat-label" data-i18n="stat_pass">Promossi al Primo Tentativo</span>
           </div>
         </div>
       </div>
@@ -66,7 +72,7 @@
   <!-- Sezione Corsi -->
   <section id="courses" class="section">
     <div class="container">
-      <h2 class="section-title">I Nostri Corsi di Guida</h2>
+      <h2 class="section-title" data-i18n="courses_title">I Nostri Corsi di Guida</h2>
       <p class="section-subtitle">Scegli il corso perfetto per le tue esigenze. Tutti i corsi includono formazione
         teorica e pratica.</p>
 
@@ -283,7 +289,7 @@
   <!-- Sezione Testimonianze -->
   <section id="testimonials" class="section" style="background: white;">
     <div class="container">
-      <h2 class="section-title">Cosa Dicono i Nostri Studenti</h2>
+      <h2 class="section-title" data-i18n="reviews_title">Cosa Dicono i Nostri Studenti</h2>
       <p class="section-subtitle">Non fidarti solo della nostra parola - ascolta i nostri studenti di successo.</p>
 
       <div class="grid grid-3">
