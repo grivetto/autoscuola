@@ -130,6 +130,11 @@ const AUTOSCUOLA_TRANSLATIONS = {
 
 function getCurrentAutoscuolaLanguage() {
   try {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang')?.toLowerCase();
+      if (urlLang && AUTOSCUOLA_LANG_META[urlLang]) return urlLang;
+    }
     const saved = localStorage.getItem('autoscuola_lang');
     if (saved && AUTOSCUOLA_LANG_META[saved]) return saved;
   } catch(e) {}
